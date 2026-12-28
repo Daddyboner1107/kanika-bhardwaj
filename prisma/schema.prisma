@@ -1,0 +1,96 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum LeadSource {
+  WEBSITE
+  INSTAGRAM
+  WHATSAPP
+  YOUTUBE
+  MANUAL
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  BOOKED
+  CONVERTED
+  CLOSED
+}
+
+enum UrgencyLevel {
+  IMMEDIATE
+  THIS_WEEK
+  FLEXIBLE
+}
+
+enum ConsultationMode {
+  CHAMBER
+  VIDEO
+  PHONE
+}
+
+enum MediaFormat {
+  REEL
+  YOUTUBE
+  ARTICLE
+}
+
+model Lead {
+  id             String           @id @default(cuid())
+  name           String
+  phone          String
+  email          String?
+  city           String
+  matterCategory String
+  urgency        UrgencyLevel     @default(THIS_WEEK)
+  preferredMode  ConsultationMode @default(CHAMBER)
+  summary        String           @db.Text
+  source         LeadSource       @default(WEBSITE)
+  status         LeadStatus       @default(NEW)
+  assignedTo     String?
+  events         LeadEvent[]
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+
+  @@index([status])
+  @@index([source])
+  @@index([createdAt])
+}
+
+model LeadEvent {
+  id        String   @id @default(cuid())
+  leadId    String
+  lead      Lead     @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  type      String
+  payload   Json
+  createdAt DateTime @default(now())
+
+  @@index([leadId])
+  @@index([createdAt])
+}
+
+model MediaItem {
+  id           String      @id @default(cuid())
+  title        String
+  slug         String      @unique
+  format       MediaFormat
+  category     String
+  excerpt      String      @db.Text
+  content      String      @db.Text
+  mediaUrl     String?
+  thumbnailUrl String?
+  duration     String?
+  publishedAt  DateTime    @default(now())
+  featured     Boolean     @default(false)
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+
+  @@index([format])
+  @@index([category])
+}
