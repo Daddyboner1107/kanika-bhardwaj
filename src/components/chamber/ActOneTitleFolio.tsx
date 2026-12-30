@@ -136,14 +136,14 @@ export function ActOneTitleFolio() {
             </div>
           </div>
 
-          {/* Right Column: Tall 3:4 Editorial Portrait Frame (/assets/portrait.jpg) */}
+          {/* Right Column: Tall 3:4 Arch-Top Editorial Portrait Frame (/assets/portrait.jpg) */}
           <div className="lg:col-span-5">
             <div
               ref={frameRef}
               style={{ clipPath: "inset(4% 4% 4% 4%)" }}
-              className="relative mx-auto aspect-[3/4] w-full max-w-[440px] overflow-hidden border border-brass/50 bg-obsidian-soft p-2 shadow-2xl"
+              className="relative mx-auto aspect-[3/4] w-full max-w-[440px] overflow-hidden rounded-t-full rounded-b-xl border border-brass/50 bg-obsidian-soft p-2 shadow-2xl"
             >
-              <div className="relative h-full w-full overflow-hidden">
+              <div className="relative h-full w-full overflow-hidden rounded-t-full rounded-b-lg">
                 <EditorialImage
                   ref={portraitRef}
                   localSrc={HERO_MEDIA.localImage}

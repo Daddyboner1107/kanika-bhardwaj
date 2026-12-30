@@ -399,13 +399,27 @@ export function ActFiveConsultationFooter({
                 <h3 className="mt-3 font-serif text-3xl font-normal text-[#F5F2EB]">
                   Chambers of Advocate Kanika Bhardwaj
                 </h3>
-                <div className="mt-4 flex items-start gap-2.5 text-sm text-[#F5F2EB]/80">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brass" />
-                  <p>
-                    {/* Sample placeholder — update with exact chamber room/block */}
-                    Saket District Court &amp; Delhi High Court Practice, New
-                    Delhi
-                  </p>
+                <div className="mt-4 space-y-2.5 text-sm text-[#F5F2EB]/80">
+                  <div className="flex items-start gap-2.5">
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brass" />
+                    <div>
+                      <p className="docket-code text-[10px] text-brass">
+                        Court Chamber
+                      </p>
+                      <p>
+                        Chamber No. 386, Saket Court Complex, New Delhi 110017
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-2.5">
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brass" />
+                    <div>
+                      <p className="docket-code text-[10px] text-brass">
+                        Office Address
+                      </p>
+                      <p>258, L.G.F, Greater Kailash-1, New Delhi 110048</p>
+                    </div>
+                  </div>
                 </div>
                 <p className="docket-code mt-3 text-[10px] text-[#F5F2EB]/55">
                   Hours: Mon – Sat · 10:00 AM – 7:00 PM IST (By Appointment)
@@ -428,6 +442,14 @@ export function ActFiveConsultationFooter({
                   >
                     <Mail className="h-4 w-4 text-brass" />
                     <span>office@advocatekanika.com</span>
+                  </a>
+                  <a
+                    href="https://wa.me/919891700072"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex w-fit items-center gap-2 border border-brass/60 bg-brass/10 px-4 py-2 text-xs font-medium text-brass transition-colors hover:bg-brass hover:text-obsidian"
+                  >
+                    <span>WhatsApp the Chamber →</span>
                   </a>
                 </div>
               </div>

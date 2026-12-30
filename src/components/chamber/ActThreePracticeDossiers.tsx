@@ -122,7 +122,10 @@ export function ActThreePracticeDossiers({
                 <h2 className="font-serif text-3xl font-normal leading-[1.02] tracking-[-0.03em] text-[#F5F2EB] sm:text-5xl lg:text-[50px]">
                   {area.title}
                 </h2>
-                <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-[#F5F2EB]/75">
+                <p className="mt-2 font-serif text-lg italic text-brass">
+                  &ldquo;{area.aphorism}&rdquo;
+                </p>
+                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#F5F2EB]/75">
                   {area.tagline}
                 </p>
 

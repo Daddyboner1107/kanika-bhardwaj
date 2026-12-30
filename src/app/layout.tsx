@@ -88,8 +88,11 @@ export default function RootLayout({
           "Delhi-based litigation advocate practising before the High Court of Delhi and District Courts, and legal awareness creator (@advocate.kanika).",
         address: {
           "@type": "PostalAddress",
+          streetAddress:
+            "Chamber No. 386, Saket Court Complex & 258 L.G.F, Greater Kailash-1",
           addressLocality: "New Delhi",
           addressRegion: "Delhi",
+          postalCode: "110017",
           addressCountry: "IN",
         },
         sameAs: [

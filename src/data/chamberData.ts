@@ -10,6 +10,7 @@ export interface PracticeArea {
   roman: string;
   title: string;
   shortTitle: string;
+  aphorism: string;
   tagline: string;
   localImage: string;
   fallbackImage: string;
@@ -52,6 +53,7 @@ export const PRACTICE_AREAS: PracticeArea[] = [
     roman: "I",
     title: "Matrimonial & Family Law",
     shortTitle: "Matrimonial & Family",
+    aphorism: "Dignity is also a strategy.",
     tagline:
       "Dignified, strategic advocacy in sensitive domestic, custody, and matrimonial proceedings.",
     localImage: "/assets/chamber.webp",
@@ -104,6 +106,7 @@ export const PRACTICE_AREAS: PracticeArea[] = [
     roman: "II",
     title: "Criminal Defence & Bail [BNSS]",
     shortTitle: "Criminal Defence & Bail",
+    aphorism: "Rights first. Panic never.",
     tagline:
       "Urgent, rights-first representation from FIR scrutiny and bail to High Court quashing.",
     localImage: "/assets/chamber.webp",
@@ -157,6 +160,7 @@ export const PRACTICE_AREAS: PracticeArea[] = [
     roman: "III",
     title: "Civil & Property Disputes",
     shortTitle: "Civil & Property",
+    aphorism: "Paper wins property.",
     tagline:
       "Protecting title, possession, and commercial stakes across Delhi-NCR real estate and civil courts.",
     localImage: "/assets/chamber.webp",
@@ -210,6 +214,7 @@ export const PRACTICE_AREAS: PracticeArea[] = [
     roman: "IV",
     title: "Advisory & Corporate",
     shortTitle: "Advisory & Corporate",
+    aphorism: "Preventive counsel costs less.",
     tagline:
       "Preventive counsel for founders, talent, and enterprises alongside public legal literacy.",
     localImage: "/assets/chamber.webp",
@@ -296,7 +301,7 @@ export const AWARENESS_ITEMS: AwarenessItem[] = [
     category: "Criminal Law",
     duration: "01:18 · 420K Views",
     publishedDate: "18 Dec 2026",
-    localImage: "/assets/archive-zero-fir.jpg",
+    localImage: "/assets/hero-court.webp",
     fallbackImage:
       "https://images.unsplash.com/photo-1589994965851-a8f479c573a9?auto=format&fit=crop&w=900&q=80",
     excerpt:
@@ -322,7 +327,7 @@ export const AWARENESS_ITEMS: AwarenessItem[] = [
     category: "Criminal Defence",
     duration: "4 min read",
     publishedDate: "09 Dec 2026",
-    localImage: "/assets/archive-bail.jpg",
+    localImage: "/assets/portrait.jpg",
     fallbackImage:
       "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=900&q=80",
     excerpt:
@@ -348,7 +353,7 @@ export const AWARENESS_ITEMS: AwarenessItem[] = [
     category: "Civil & Property Disputes",
     duration: "5 min read",
     publishedDate: "15 Nov 2026",
-    localImage: "/assets/archive-property.jpg",
+    localImage: "/assets/gold-texture.webp",
     fallbackImage:
       "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=900&q=80",
     excerpt:
@@ -374,7 +379,7 @@ export const AWARENESS_ITEMS: AwarenessItem[] = [
     category: "Commercial & Criminal Law",
     duration: "01:08 · 310K Views",
     publishedDate: "02 Nov 2026",
-    localImage: "/assets/archive-cheque.jpg",
+    localImage: "/assets/broadcast.jpg",
     fallbackImage:
       "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=900&q=80",
     excerpt:
@@ -400,7 +405,7 @@ export const AWARENESS_ITEMS: AwarenessItem[] = [
     category: "Cyber & Creator Law",
     duration: "3 min read",
     publishedDate: "21 Oct 2026",
-    localImage: "/assets/archive-cyber.jpg",
+    localImage: "/assets/chamber.webp",
     fallbackImage:
       "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80",
     excerpt:
@@ -495,5 +500,42 @@ export const CHAMBER_FAQS = [
     question: "Does submitting an inquiry create an advocate-client relationship?",
     answer:
       "No. In accordance with Bar Council of India Rule 36, submitting an intake brief does not establish an advocate-client relationship until a conflict check and formal engagement are confirmed by the Chamber.",
+  },
+  {
+    question: "Can I consult by video or phone?",
+    answer:
+      "Yes — choose Chamber Visit, Video Conference, or Phone Call in the Consultation Slip above, and the Chamber will confirm an appointment slot.",
+  },
+  {
+    question: "I saw a reel about my exact problem. Is that legal advice for me?",
+    answer:
+      "Reels and briefings on @advocate.kanika are public legal literacy, not advice on your specific facts. Small factual differences change legal outcomes — that is what the consultation is for.",
+  },
+];
+
+export const SITUATION_STAGES = [
+  {
+    step: "01",
+    title: "A marriage is breaking down",
+    desc: "Divorce, maintenance, custody, stridhan, or a notice just arrived.",
+    matterTitle: "Matrimonial & Family Law",
+  },
+  {
+    step: "02",
+    title: "Police / court trouble",
+    desc: "FIR, BNSS notice, bail, cheque bounce — or someone you love is accused.",
+    matterTitle: "Criminal Defence & Bail [BNSS]",
+  },
+  {
+    step: "03",
+    title: "Property or money is stuck",
+    desc: "Title, possession, ancestral share, builder or tenant dispute.",
+    matterTitle: "Civil & Property Disputes",
+  },
+  {
+    step: "04",
+    title: "Building something",
+    desc: "Founder, creator or company: contracts, IP, takedowns, risk before it bites.",
+    matterTitle: "Advisory & Corporate",
   },
 ];
