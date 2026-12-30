@@ -1,6 +1,9 @@
 @import "tailwindcss";
 
 :root {
+  --font-cormorant: "Cormorant Garamond", "Georgia", serif;
+  --font-jakarta: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-plex-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
   --bg-obsidian: #0a0b0d;
   --bg-parchment: #f4f1ea;
   --accent-brass: #c2a162;
