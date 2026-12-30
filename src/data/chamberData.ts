@@ -492,50 +492,108 @@ export const CHAMBER_FAQS = [
       "Advocate Kanika Bhardwaj practises before the High Court of Delhi, Supreme Court of India, and Delhi District & Sessions Courts including Saket, Patiala House, Tis Hazari, and Rohini.",
   },
   {
-    question: "How can I request a legal consultation with the Chamber?",
+    question: "How does a Video Consultation compare to a Chamber Visit?",
     answer:
-      "You can submit a confidential case brief using the Chamber Consultation Slip on this website, selecting Chamber Visit, Video Conference, or Phone Consultation.",
+      "Both formats cover conflict checks, document review, and procedural strategy. Video Consultations suit Delhi NCR or outstation clients needing rapid assessment, while Chamber Visits at Saket (Chamber No. 386) or GK-1 (258 L.G.F) are ideal for physical file inspection.",
   },
   {
-    question: "Does submitting an inquiry create an advocate-client relationship?",
+    question: "What documents should I bring or share before the consultation?",
     answer:
-      "No. In accordance with Bar Council of India Rule 36, submitting an intake brief does not establish an advocate-client relationship until a conflict check and formal engagement are confirmed by the Chamber.",
+      "Keep copies of any FIR, police notice (Sec. 35 BNSS), court summons, legal notice, dishonoured cheque with bank return memo, property title/agreement, or prior court orders ready in chronological order.",
   },
   {
-    question: "Can I consult by video or phone?",
+    question: "What are the Chamber Desk response timelines?",
     answer:
-      "Yes — choose Chamber Visit, Video Conference, or Phone Call in the Consultation Slip above, and the Chamber will confirm an appointment slot.",
+      "Intake briefs logged through this portal undergo conflict screening and receive a response within 4 working hours (Mon–Sat, 10:00 AM – 7:00 PM IST). Urgent bail or stay matters are flagged for priority triage.",
   },
   {
-    question: "I saw a reel about my exact problem. Is that legal advice for me?",
+    question: "Is my consultation inquiry kept confidential?",
     answer:
-      "Reels and briefings on @advocate.kanika are public legal literacy, not advice on your specific facts. Small factual differences change legal outcomes — that is what the consultation is for.",
+      "Yes. All facts, summaries, and documents shared during intake or consultation are treated with strict professional confidentiality by the Chamber Desk.",
+  },
+  {
+    question: "Are outcomes or timelines guaranteed under Indian law?",
+    answer:
+      "No. Under Bar Council of India Rule 36, advocates do not advertise or guarantee outcomes. Judicial orders depend on facts, evidence, statutory limitation, and court discretion; submitting an inquiry does not create an advocate-client relationship until formally confirmed.",
   },
 ];
 
 export const SITUATION_STAGES = [
   {
     step: "01",
-    title: "A marriage is breaking down",
-    desc: "Divorce, maintenance, custody, stridhan, or a notice just arrived.",
-    matterTitle: "Matrimonial & Family Law",
+    title: "Received a Notice",
+    subtitle: "Legal notice, summon, or cheque bounce",
+    matterTitle: "Advisory & Corporate",
+    nextSteps: [
+      "Preserve the envelope, postal tracking, and exact date of receipt to lock statutory reply windows.",
+      "Do not send an informal WhatsApp or email admission before legal review.",
+      "Share the notice PDF for a limitation and counter-claim assessment.",
+    ],
   },
   {
     step: "02",
-    title: "Police / court trouble",
-    desc: "FIR, BNSS notice, bail, cheque bounce — or someone you love is accused.",
+    title: "Urgent Matter / Bail",
+    subtitle: "FIR, anticipatory bail, stay/injunction",
     matterTitle: "Criminal Defence & Bail [BNSS]",
+    nextSteps: [
+      "Obtain the FIR copy, GD entry, or Sec. 35(3) BNSS notice details immediately.",
+      "Collate alibi records, chats, or financial trails supporting interim protection.",
+      "Move promptly for Anticipatory Bail (Sec. 482 BNSS) or urgent High Court stay.",
+    ],
   },
   {
     step: "03",
-    title: "Property or money is stuck",
-    desc: "Title, possession, ancestral share, builder or tenant dispute.",
-    matterTitle: "Civil & Property Disputes",
+    title: "Ongoing Dispute",
+    subtitle: "Divorce, custody, property partition, trial",
+    matterTitle: "Matrimonial & Family Law",
+    nextSteps: [
+      "Assemble the complete order sheet, pleadings, and evidence filed so far.",
+      "Identify missed interim reliefs (maintenance, custody visitation, or Order XXXIX stay).",
+      "Evaluate mediation viability alongside parallel High Court remedies.",
+    ],
   },
   {
     step: "04",
-    title: "Building something",
-    desc: "Founder, creator or company: contracts, IP, takedowns, risk before it bites.",
-    matterTitle: "Advisory & Corporate",
+    title: "Advisory & Prevention",
+    subtitle: "Contracts, compliance, defamation, consultation",
+    matterTitle: "Civil & Property Disputes",
+    nextSteps: [
+      "Audit draft agreements, SHA, brand contracts, or property title chains before signing.",
+      "Preserve URLs and timestamps under Sec. 63 BSA if facing online defamation.",
+      "Establish clear notice and dispute-resolution clauses enforceable in Delhi courts.",
+    ],
+  },
+];
+
+export const PROCESS_RAIL_STEPS = [
+  {
+    step: "01",
+    title: "Initial Triage",
+    detail: "Conflict check, urgency tagging, and docket assignment within 4 working hours.",
+  },
+  {
+    step: "02",
+    title: "Document Review",
+    detail: "Chronological audit of FIRs, notices, orders, agreements, and limitation dates.",
+  },
+  {
+    step: "03",
+    title: "Legal Strategy",
+    detail: "Plain-spoken conference mapping forum jurisdiction, interim relief, and risks.",
+  },
+  {
+    step: "04",
+    title: "Drafting & Filing",
+    detail: "Precision preparation of notices, petitions, affidavits, and vakalatnama.",
+  },
+  {
+    step: "05",
+    title: "Court Representation",
+    detail: "Focused oral advocacy before Delhi High Court, Supreme Court & District Courts.",
+  },
+  {
+    step: "06",
+    title: "Updates & Closure",
+    detail: "Hearing-by-hearing order summaries, certified copies, and decree execution.",
   },
 ];

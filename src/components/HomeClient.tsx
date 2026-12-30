@@ -11,14 +11,21 @@ import { ActOneTitleFolio } from "@/components/chamber/ActOneTitleFolio";
 import { VelocityMarquee } from "@/components/chamber/VelocityMarquee";
 import { ActTwoManifesto } from "@/components/chamber/ActTwoManifesto";
 import { ActThreePracticeDossiers } from "@/components/chamber/ActThreePracticeDossiers";
+import { ProcessRailSection } from "@/components/chamber/ProcessRailSection";
 import { ActFourFlowAndArchive } from "@/components/chamber/ActFourFlowAndArchive";
 import { ActFiveConsultationFooter } from "@/components/chamber/ActFiveConsultationFooter";
+import { ConsultationDrawer } from "@/components/chamber/ConsultationDrawer";
+import { FloatingTriageWidget } from "@/components/chamber/FloatingTriageWidget";
 
 export function HomeClient() {
+  const [drawerOpen, setDrawerOpen] = useState(false);
   const [selectedMatter, setSelectedMatter] = useState<string | undefined>(
     undefined
   );
   const [selectedSubTopic, setSelectedSubTopic] = useState<string | undefined>(
+    undefined
+  );
+  const [drawerSummary, setDrawerSummary] = useState<string | undefined>(
     undefined
   );
 
@@ -34,9 +41,17 @@ export function HomeClient() {
     return () => window.removeEventListener("kb:select-situation", onSituation);
   }, []);
 
+  const handleOpenDrawer = (matterTitle?: string, summary?: string) => {
+    if (matterTitle) setSelectedMatter(matterTitle);
+    if (summary !== undefined) setDrawerSummary(summary);
+    setDrawerOpen(true);
+  };
+
   const handleSelectMatter = (matterTitle: string, subTopic?: string) => {
     setSelectedMatter(matterTitle);
     setSelectedSubTopic(subTopic);
+    setDrawerSummary(subTopic ? `Regarding: ${subTopic}. ` : "");
+    setDrawerOpen(true);
   };
 
   return (
@@ -48,10 +63,11 @@ export function HomeClient() {
       <ActRailNav />
 
       <main className="relative z-10">
-        <ActOneTitleFolio />
+        <ActOneTitleFolio onOpenDrawer={handleOpenDrawer} />
         <VelocityMarquee />
-        <ActTwoManifesto />
+        <ActTwoManifesto onOpenDrawer={handleOpenDrawer} />
         <ActThreePracticeDossiers onSelectMatter={handleSelectMatter} />
+        <ProcessRailSection />
         <ActFourFlowAndArchive />
       </main>
 
@@ -60,16 +76,14 @@ export function HomeClient() {
         preselectedSubTopic={selectedSubTopic}
       />
 
-      {/* Floating Chamber WhatsApp Pill */}
-      <a
-        href="https://wa.me/919891700072"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="WhatsApp the Chamber"
-        className="docket-code fixed bottom-5 right-5 z-40 glass-dark border-brass/60 bg-obsidian/85 px-4 py-2.5 text-[10px] text-brass shadow-xl transition-colors hover:bg-brass hover:text-obsidian"
-      >
-        WhatsApp Chamber
-      </a>
+      <ConsultationDrawer
+        isOpen={drawerOpen}
+        onClose={() => setDrawerOpen(false)}
+        preselectedMatter={selectedMatter}
+        prefilledSummary={drawerSummary}
+      />
+
+      <FloatingTriageWidget />
     </LenisProvider>
   );
 }

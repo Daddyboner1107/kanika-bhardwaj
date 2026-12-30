@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Play, Search, Tv, X } from "lucide-react";
 import {
@@ -27,6 +27,15 @@ export function ActFourFlowAndArchive() {
   const [activeTab, setActiveTab] = useState<FilterTab>("ALL");
   const [searchTerm, setSearchTerm] = useState("");
   const [activeItem, setActiveItem] = useState<AwarenessItem | null>(null);
+
+  useEffect(() => {
+    if (!activeItem) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActiveItem(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [activeItem]);
 
   const activeSeg = MATTER_DISTRIBUTION[activeSegIdx];
   const activeStage = WORKFLOW_STAGES[activeStageIdx];

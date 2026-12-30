@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowDownRight, ArrowRight } from "lucide-react";
@@ -10,10 +10,39 @@ import { ChamberSeal } from "@/components/chamber/ChamberSeal";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export function ActOneTitleFolio() {
+interface ActOneTitleFolioProps {
+  onOpenDrawer: (matterTitle?: string, summary?: string) => void;
+}
+
+const HERO_CHIPS = [
+  { label: "Matrimonial / Family", matter: "Matrimonial & Family Law" },
+  { label: "Bail / FIR / Criminal", matter: "Criminal Defence & Bail [BNSS]" },
+  { label: "Property / Civil", matter: "Civil & Property Disputes" },
+  { label: "Notice / Contract", matter: "Advisory & Corporate" },
+];
+
+function inferMatterFromQuery(text: string): string {
+  const q = text.toLowerCase();
+  if (/bail|fir|arrest|police|138|cheque|criminal|bnss/.test(q)) {
+    return "Criminal Defence & Bail [BNSS]";
+  }
+  if (/divorce|custody|maintenance|family|matrimonial|wife|husband|dv/.test(q)) {
+    return "Matrimonial & Family Law";
+  }
+  if (/property|partition|rent|tenant|landlord|flat|builder|rera|stay/.test(q)) {
+    return "Civil & Property Disputes";
+  }
+  if (/contract|notice|defamation|startup|founder|posh|creator|ip/.test(q)) {
+    return "Advisory & Corporate";
+  }
+  return "Matrimonial & Family Law";
+}
+
+export function ActOneTitleFolio({ onOpenDrawer }: ActOneTitleFolioProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
   const frameRef = useRef<HTMLDivElement | null>(null);
   const portraitRef = useRef<HTMLImageElement | null>(null);
+  const [queryText, setQueryText] = useState("");
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -63,6 +92,12 @@ export function ActOneTitleFolio() {
     );
   };
 
+  const handleRouteQuery = (e: React.FormEvent) => {
+    e.preventDefault();
+    const matter = inferMatterFromQuery(queryText);
+    onOpenDrawer(matter, queryText.trim());
+  };
+
   return (
     <section
       id="act-1"
@@ -81,7 +116,7 @@ export function ActOneTitleFolio() {
 
       <div className="relative z-10 mx-auto w-full max-w-[1440px]">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left Column: Stacked Display Serif + 2-line Thesis + CTAs */}
+          {/* Left Column: Stacked Display Serif + Thesis + Smart Intake */}
           <div className="lg:col-span-7">
             <div className="inline-flex items-center gap-3 glass-dark px-3.5 py-1.5">
               <span className="h-1.5 w-1.5 rounded-full bg-brass" />
@@ -90,39 +125,77 @@ export function ActOneTitleFolio() {
               </span>
             </div>
 
-            <h1 className="mt-6 font-serif text-[14vw] font-normal uppercase leading-[0.86] tracking-[-0.035em] text-[#F5F2EB] sm:text-[9.5vw] lg:text-[86px] xl:text-[100px]">
+            <h1 className="mt-5 font-serif text-[13vw] font-normal uppercase leading-[0.86] tracking-[-0.035em] text-[#F5F2EB] sm:text-[9vw] lg:text-[82px] xl:text-[94px]">
               ADVOCATE
               <br />
-              <span className="italic text-brass">KANIKA</span> BHARDWAJ
+              <span className="italic text-brass">KANIKA</span>
+              <br />
+              BHARDWAJ
             </h1>
 
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-[#F5F2EB]/80 sm:text-lg">
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-[#F5F2EB]/80 sm:text-lg">
               Delhi High Court &amp; Supreme Court litigation counsel—delivering
               principled courtroom representation alongside public legal
               literacy at <span className="text-[#F5F2EB]">@advocate.kanika</span>.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            {/* Sfera Pattern: "Describe Your Need" Smart Intake Bar */}
+            <div className="mt-7 glass-dark p-4 sm:p-5">
+              <form
+                onSubmit={handleRouteQuery}
+                className="flex flex-col gap-3 sm:flex-row"
+              >
+                <input
+                  type="text"
+                  value={queryText}
+                  onChange={(e) => setQueryText(e.target.value)}
+                  placeholder="Briefly describe what you need help with..."
+                  aria-label="Briefly describe what you need help with"
+                  className="flex-1 border border-hairline-dark bg-obsidian/80 px-4 py-3 text-sm text-[#F5F2EB] placeholder:text-[#F5F2EB]/45 outline-none focus:border-brass"
+                />
+                <button
+                  type="submit"
+                  className="docket-code inline-flex cursor-pointer items-center justify-center gap-2 bg-brass px-6 py-3 text-obsidian transition-colors hover:bg-[#F5F2EB]"
+                >
+                  <span>Route My Query →</span>
+                </button>
+              </form>
+
+              <div className="mt-3.5 flex flex-wrap items-center gap-2">
+                {HERO_CHIPS.map((chip) => (
+                  <button
+                    key={chip.label}
+                    type="button"
+                    onClick={() => onOpenDrawer(chip.matter, queryText.trim())}
+                    className="docket-code cursor-pointer border border-hairline-dark bg-obsidian/60 px-3 py-1.5 text-[10px] text-[#F5F2EB]/80 transition-colors hover:border-brass hover:text-brass"
+                  >
+                    {chip.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-6 flex flex-wrap items-center gap-4">
               <button
                 type="button"
-                onClick={() => scrollTo("#act-5")}
-                className="docket-code inline-flex cursor-pointer items-center gap-3 bg-brass px-6 py-4 text-obsidian transition-colors hover:bg-[#F5F2EB]"
+                onClick={() => onOpenDrawer()}
+                className="docket-code inline-flex cursor-pointer items-center gap-3 border border-brass/70 bg-transparent px-5 py-3 text-brass transition-colors hover:bg-brass hover:text-obsidian"
               >
-                <span>Request Brief</span>
+                <span>Open Consultation Drawer</span>
                 <ArrowDownRight className="h-3.5 w-3.5" />
               </button>
 
               <button
                 type="button"
                 onClick={() => scrollTo("#act-3")}
-                className="docket-code inline-flex cursor-pointer items-center gap-2.5 glass-dark px-6 py-4 text-[#F5F2EB] transition-colors hover:border-brass hover:text-brass"
+                className="docket-code inline-flex cursor-pointer items-center gap-2 px-4 py-3 text-[#F5F2EB]/75 transition-colors hover:text-brass"
               >
                 <span>Explore Dossiers</span>
                 <ArrowRight className="h-3.5 w-3.5 text-brass" />
               </button>
             </div>
 
-            <div className="mt-10 flex items-center justify-between border-t border-hairline-dark pt-5">
+            <div className="mt-8 flex items-center justify-between border-t border-hairline-dark pt-5">
               <div>
                 <p className="docket-code text-[10px] text-brass">
                   Forums of Practice

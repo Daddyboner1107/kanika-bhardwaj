@@ -7,7 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 const MARQUEE_TEXT =
-  "Matrimonial & Family ✦ Criminal Defence & Bail [BNSS] ✦ Civil & Property ✦ Advisory & Corporate ✦ Delhi High Court ✦ Supreme Court of India ✦";
+  "Matrimonial & Family / Criminal Defence & Bail / BNSS & NI Act / Civil & Property Disputes / High Court Writs / Legal Notices / Creator & Brand Contracts / ";
 
 export function VelocityMarquee() {
   const trackRef = useRef<HTMLDivElement | null>(null);
@@ -19,12 +19,12 @@ export function VelocityMarquee() {
     if (!track) return;
 
     let mx = 0;
-    let vel = 1.1;
+    let vel = 1.0;
 
     const ctx = gsap.context(() => {
       ScrollTrigger.create({
         onUpdate: (self) => {
-          vel = 1.1 + Math.min(8, Math.abs(self.getVelocity()) / 240);
+          vel = 1.0 + Math.min(7, Math.abs(self.getVelocity()) / 240);
         },
       });
     });
@@ -36,7 +36,7 @@ export function VelocityMarquee() {
         mx += half;
       }
       track.style.transform = `translate3d(${mx}px, 0, 0)`;
-      vel += (1.1 - vel) * 0.04;
+      vel += (1.0 - vel) * 0.04;
     };
 
     gsap.ticker.add(tick);
@@ -50,14 +50,14 @@ export function VelocityMarquee() {
   return (
     <div
       aria-hidden="true"
-      className="relative z-10 overflow-hidden border-y border-hairline-dark bg-obsidian-soft py-4 text-[#F5F2EB]"
+      className="relative z-10 overflow-hidden border-y border-hairline-dark bg-obsidian-soft py-3.5 text-[#F5F2EB]"
     >
       <div
         ref={trackRef}
-        className="flex w-max whitespace-nowrap font-serif text-2xl italic tracking-tight text-brass sm:text-3xl"
+        className="flex w-max whitespace-nowrap font-serif text-xl italic tracking-tight text-brass sm:text-2xl"
       >
-        <span className="pr-10">{MARQUEE_TEXT}</span>
-        <span className="pr-10">{MARQUEE_TEXT}</span>
+        <span className="pr-4">{MARQUEE_TEXT}</span>
+        <span className="pr-4">{MARQUEE_TEXT}</span>
       </div>
     </div>
   );

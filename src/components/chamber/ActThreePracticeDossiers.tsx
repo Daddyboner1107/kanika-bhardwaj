@@ -27,6 +27,15 @@ export function ActThreePracticeDossiers({
   const [trackProgress, setTrackProgress] = useState(0);
 
   useEffect(() => {
+    if (!selectedArea) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedArea(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selectedArea]);
+
+  useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const mm = gsap.matchMedia();
