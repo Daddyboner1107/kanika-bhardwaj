@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createLead } from "@/lib/lead-store";
+import { createLead, LeadStoreConfigError } from "@/lib/lead-store";
 import { instagramWebhookSchema } from "@/lib/validations";
 
 /**
@@ -12,7 +12,15 @@ export async function GET(req: NextRequest) {
   const challenge = searchParams.get("hub.challenge");
 
   const expectedToken =
-    process.env.INSTAGRAM_WEBHOOK_VERIFY_TOKEN || "kb-ig-verify-token";
+    process.env.INSTAGRAM_WEBHOOK_VERIFY_TOKEN?.trim() ||
+    (process.env.NODE_ENV === "production" ? null : "kb-ig-verify-token");
+
+  if (!expectedToken) {
+    return NextResponse.json(
+      { error: "Instagram webhook verification token is not configured." },
+      { status: 503 }
+    );
+  }
 
   if (mode === "subscribe" && token === expectedToken && challenge) {
     return new NextResponse(challenge, { status: 200 });
@@ -68,25 +76,32 @@ export async function POST(req: NextRequest) {
   }
 
   const data = parsed.data;
-  const { lead } = await createLead(
-    {
-      name: data.senderName,
-      phone: data.phone || "DM Pending Phone",
-      email: "",
-      city: data.city,
-      matterCategory: data.matterCategory,
-      urgency: "THIS_WEEK",
-      preferredMode: "PHONE",
-      summary: data.message,
-      source: "INSTAGRAM",
-    },
-    "WEBHOOK_RECEIVED",
-    {
-      platform: "INSTAGRAM",
-      senderHandle: data.senderHandle,
-      externalId: data.externalId,
-    }
-  );
+  try {
+    const { lead } = await createLead(
+      {
+        name: data.senderName,
+        phone: data.phone || "DM Pending Phone",
+        email: "",
+        city: data.city,
+        matterCategory: data.matterCategory,
+        urgency: "THIS_WEEK",
+        preferredMode: "PHONE",
+        summary: data.message,
+        source: "INSTAGRAM",
+      },
+      "WEBHOOK_RECEIVED",
+      {
+        platform: "INSTAGRAM",
+        senderHandle: data.senderHandle,
+        externalId: data.externalId,
+      }
+    );
 
-  return NextResponse.json({ received: true, leadId: lead.id }, { status: 201 });
+    return NextResponse.json({ received: true, leadId: lead.id }, { status: 201 });
+  } catch (err) {
+    if (err instanceof LeadStoreConfigError) {
+      return NextResponse.json({ error: err.message }, { status: 503 });
+    }
+    throw err;
+  }
 }

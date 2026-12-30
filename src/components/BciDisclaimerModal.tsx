@@ -1,12 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { useScrollLock } from "@/components/motion/useScrollLock";
 
 const STORAGE_KEY = "kb_bci_disclaimer_v1";
 
 export function BciDisclaimerModal() {
   const [isOpen, setIsOpen] = useState(false);
+  const agreeBtnRef = useRef<HTMLButtonElement | null>(null);
+
+  useScrollLock(isOpen);
 
   useEffect(() => {
     try {
@@ -22,6 +26,18 @@ export function BciDisclaimerModal() {
     window.addEventListener("kb:open-bci-modal", handleReopen);
     return () => window.removeEventListener("kb:open-bci-modal", handleReopen);
   }, []);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    agreeBtnRef.current?.focus();
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        handleAgree();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isOpen]);
 
   const handleAgree = () => {
     try {
@@ -76,6 +92,7 @@ export function BciDisclaimerModal() {
                 High Court of Delhi · District Courts
               </span>
               <button
+                ref={agreeBtnRef}
                 type="button"
                 onClick={handleAgree}
                 className="docket-code cursor-pointer border border-brass bg-brass px-7 py-3 text-obsidian transition-colors hover:bg-[#F5F2EB]"

@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import { isAdminAuthorized } from "@/lib/auth";
+import { isAdminAuthorized, isAdminConfigured } from "@/lib/auth";
 import {
   computeLeadStats,
   createLead,
+  LeadStoreConfigError,
   listLeads,
 } from "@/lib/lead-store";
 import { checkRateLimit } from "@/lib/rate-limit";
@@ -46,21 +47,35 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const { lead, storageMode } = await createLead(parsed.data, "LEAD_CREATED", {
-    ip: clientIp,
-  });
+  try {
+    const { lead, storageMode } = await createLead(parsed.data, "LEAD_CREATED", {
+      ip: clientIp,
+    });
 
-  return NextResponse.json(
-    {
-      lead,
-      storageMode,
-      message: "Consultation request logged successfully.",
-    },
-    { status: 201 }
-  );
+    return NextResponse.json(
+      {
+        lead,
+        storageMode,
+        message: "Consultation request logged successfully.",
+      },
+      { status: 201 }
+    );
+  } catch (err) {
+    if (err instanceof LeadStoreConfigError) {
+      return NextResponse.json({ error: err.message }, { status: 503 });
+    }
+    throw err;
+  }
 }
 
 export async function GET(req: NextRequest) {
+  if (!isAdminConfigured()) {
+    return NextResponse.json(
+      { error: "Server configuration error: ADMIN_API_TOKEN is not configured." },
+      { status: 503 }
+    );
+  }
+
   if (!isAdminAuthorized(req)) {
     return NextResponse.json(
       { error: "Unauthorized. Valid Chamber CRM token required." },
@@ -82,16 +97,23 @@ export async function GET(req: NextRequest) {
       ? LeadSourceEnum.safeParse(rawSource)
       : null;
 
-  const [{ leads, storageMode }, { leads: allLeads }] = await Promise.all([
-    listLeads({
-      status: statusParsed?.success ? statusParsed.data : "ALL",
-      source: sourceParsed?.success ? sourceParsed.data : "ALL",
-      search,
-    }),
-    listLeads(),
-  ]);
+  try {
+    const [{ leads, storageMode }, { leads: allLeads }] = await Promise.all([
+      listLeads({
+        status: statusParsed?.success ? statusParsed.data : "ALL",
+        source: sourceParsed?.success ? sourceParsed.data : "ALL",
+        search,
+      }),
+      listLeads(),
+    ]);
 
-  const stats = computeLeadStats(allLeads, storageMode);
+    const stats = computeLeadStats(allLeads, storageMode);
 
-  return NextResponse.json({ leads, stats });
+    return NextResponse.json({ leads, stats });
+  } catch (err) {
+    if (err instanceof LeadStoreConfigError) {
+      return NextResponse.json({ error: err.message }, { status: 503 });
+    }
+    throw err;
+  }
 }

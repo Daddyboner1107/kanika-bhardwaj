@@ -1,12 +1,19 @@
 import { NextRequest, NextResponse } from "next/server";
-import { isAdminAuthorized } from "@/lib/auth";
-import { updateLead } from "@/lib/lead-store";
+import { isAdminAuthorized, isAdminConfigured } from "@/lib/auth";
+import { LeadStoreConfigError, updateLead } from "@/lib/lead-store";
 import { updateLeadSchema } from "@/lib/validations";
 
 export async function PATCH(
   req: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
+  if (!isAdminConfigured()) {
+    return NextResponse.json(
+      { error: "Server configuration error: ADMIN_API_TOKEN is not configured." },
+      { status: 503 }
+    );
+  }
+
   if (!isAdminAuthorized(req)) {
     return NextResponse.json(
       { error: "Unauthorized. Valid Chamber CRM token required." },
@@ -36,10 +43,17 @@ export async function PATCH(
     );
   }
 
-  const { lead, storageMode } = await updateLead(id, parsed.data);
-  if (!lead) {
-    return NextResponse.json({ error: "Lead not found." }, { status: 404 });
-  }
+  try {
+    const { lead, storageMode } = await updateLead(id, parsed.data);
+    if (!lead) {
+      return NextResponse.json({ error: "Lead not found." }, { status: 404 });
+    }
 
-  return NextResponse.json({ lead, storageMode });
+    return NextResponse.json({ lead, storageMode });
+  } catch (err) {
+    if (err instanceof LeadStoreConfigError) {
+      return NextResponse.json({ error: err.message }, { status: 503 });
+    }
+    throw err;
+  }
 }

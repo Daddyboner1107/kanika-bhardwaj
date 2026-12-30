@@ -1,4 +1,4 @@
-import { prisma } from "@/lib/prisma";
+import { prisma, resolveDatabaseUrl } from "@/lib/prisma";
 import type {
   ConsultationMode,
   CreateLeadInput,
@@ -207,6 +207,17 @@ function getMemoryLeads(): LeadDTO[] {
   return globalForStore.__kbMemoryLeads;
 }
 
+export class LeadStoreConfigError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "LeadStoreConfigError";
+  }
+}
+
+function isProductionRuntime(): boolean {
+  return process.env.NODE_ENV === "production";
+}
+
 function warnDbFallback(err: unknown) {
   if (!globalForStore.__kbDbWarned) {
     globalForStore.__kbDbWarned = true;
@@ -272,7 +283,7 @@ export async function listLeads(filters: LeadFilters = {}): Promise<{
   leads: LeadDTO[];
   storageMode: "postgresql" | "memory-fallback";
 }> {
-  if (process.env.DATABASE_URL) {
+  if (resolveDatabaseUrl()) {
     try {
       const where: Record<string, unknown> = {};
       if (filters.status && filters.status !== "ALL") {
@@ -305,8 +316,17 @@ export async function listLeads(filters: LeadFilters = {}): Promise<{
         storageMode: "postgresql",
       };
     } catch (err) {
+      if (isProductionRuntime()) {
+        throw new LeadStoreConfigError(
+          "Chamber database is unreachable in production."
+        );
+      }
       warnDbFallback(err);
     }
+  } else if (isProductionRuntime()) {
+    throw new LeadStoreConfigError(
+      "Server configuration error: DATABASE_URL is not configured in production."
+    );
   }
 
   let items = [...getMemoryLeads()];
@@ -342,7 +362,7 @@ export async function createLead(
 ): Promise<{ lead: LeadDTO; storageMode: "postgresql" | "memory-fallback" }> {
   const cleanEmail = input.email?.trim() ? input.email.trim() : null;
 
-  if (process.env.DATABASE_URL) {
+  if (resolveDatabaseUrl()) {
     try {
       const created = await prisma.lead.create({
         data: {
@@ -377,8 +397,17 @@ export async function createLead(
         storageMode: "postgresql",
       };
     } catch (err) {
+      if (isProductionRuntime()) {
+        throw new LeadStoreConfigError(
+          "Chamber database is unreachable in production."
+        );
+      }
       warnDbFallback(err);
     }
+  } else if (isProductionRuntime()) {
+    throw new LeadStoreConfigError(
+      "Server configuration error: DATABASE_URL is not configured in production."
+    );
   }
 
   const timestamp = new Date().toISOString();
@@ -425,7 +454,7 @@ export async function updateLead(
   lead: LeadDTO | null;
   storageMode: "postgresql" | "memory-fallback";
 }> {
-  if (process.env.DATABASE_URL) {
+  if (resolveDatabaseUrl()) {
     try {
       const existing = await prisma.lead.findUnique({ where: { id } });
       if (!existing) {
@@ -482,8 +511,17 @@ export async function updateLead(
         storageMode: "postgresql",
       };
     } catch (err) {
+      if (isProductionRuntime()) {
+        throw new LeadStoreConfigError(
+          "Chamber database is unreachable in production."
+        );
+      }
       warnDbFallback(err);
     }
+  } else if (isProductionRuntime()) {
+    throw new LeadStoreConfigError(
+      "Server configuration error: DATABASE_URL is not configured in production."
+    );
   }
 
   const leads = getMemoryLeads();

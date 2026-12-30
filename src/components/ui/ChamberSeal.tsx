@@ -45,7 +45,7 @@ export function ChamberSeal({
   return (
     <div
       aria-hidden="true"
-      className={`relative inline-flex h-22 w-22 items-center justify-center select-none ${className}`}
+      className={`relative inline-flex h-20 w-20 items-center justify-center select-none ${className}`}
     >
       <svg
         ref={ringRef}
@@ -55,7 +55,7 @@ export function ChamberSeal({
       >
         <defs>
           <path
-            id="kb-seal-ring"
+            id="kb-ui-seal-ring"
             d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0"
           />
         </defs>
@@ -84,7 +84,7 @@ export function ChamberSeal({
           fontFamily="var(--font-plex-mono), monospace"
           letterSpacing="2.4"
         >
-          <textPath href="#kb-seal-ring" startOffset="0%">
+          <textPath href="#kb-ui-seal-ring" startOffset="0%">
             CHAMBER SEAL • NEW DELHI • HIGH COURT •
           </textPath>
         </text>

@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, Loader2, X } from "lucide-react";
 import { PRACTICE_AREAS } from "@/data/chamberData";
 import type { ConsultationMode, UrgencyLevel } from "@/lib/validations";
+import { useScrollLock } from "@/components/motion/useScrollLock";
 
 interface ConsultationDrawerProps {
   isOpen: boolean;
@@ -39,6 +40,9 @@ export function ConsultationDrawer({
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [submittedLeadId, setSubmittedLeadId] = useState<string | null>(null);
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+
+  useScrollLock(isOpen);
 
   useEffect(() => {
     if (preselectedMatter) {
@@ -56,6 +60,7 @@ export function ConsultationDrawer({
 
   useEffect(() => {
     if (!isOpen) return;
+    closeBtnRef.current?.focus();
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
@@ -142,6 +147,7 @@ export function ConsultationDrawer({
                   </h2>
                 </div>
                 <button
+                  ref={closeBtnRef}
                   type="button"
                   aria-label="Close consultation drawer"
                   onClick={onClose}

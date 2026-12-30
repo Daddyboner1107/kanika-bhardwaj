@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createLead } from "@/lib/lead-store";
+import { createLead, LeadStoreConfigError } from "@/lib/lead-store";
 import { whatsappWebhookSchema } from "@/lib/validations";
 
 /**
@@ -12,7 +12,15 @@ export async function GET(req: NextRequest) {
   const challenge = searchParams.get("hub.challenge");
 
   const expectedToken =
-    process.env.WHATSAPP_WEBHOOK_VERIFY_TOKEN || "kb-wa-verify-token";
+    process.env.WHATSAPP_WEBHOOK_VERIFY_TOKEN?.trim() ||
+    (process.env.NODE_ENV === "production" ? null : "kb-wa-verify-token");
+
+  if (!expectedToken) {
+    return NextResponse.json(
+      { error: "WhatsApp webhook verification token is not configured." },
+      { status: 503 }
+    );
+  }
 
   if (mode === "subscribe" && token === expectedToken && challenge) {
     return new NextResponse(challenge, { status: 200 });
@@ -78,25 +86,32 @@ export async function POST(req: NextRequest) {
   }
 
   const data = parsed.data;
-  const { lead } = await createLead(
-    {
-      name: data.profileName,
-      phone: data.waId.startsWith("+") ? data.waId : `+${data.waId}`,
-      email: "",
-      city: data.city,
-      matterCategory: data.matterCategory,
-      urgency: "THIS_WEEK",
-      preferredMode: "PHONE",
-      summary: data.text,
-      source: "WHATSAPP",
-    },
-    "WEBHOOK_RECEIVED",
-    {
-      platform: "WHATSAPP",
-      waId: data.waId,
-      messageId: data.messageId,
-    }
-  );
+  try {
+    const { lead } = await createLead(
+      {
+        name: data.profileName,
+        phone: data.waId.startsWith("+") ? data.waId : `+${data.waId}`,
+        email: "",
+        city: data.city,
+        matterCategory: data.matterCategory,
+        urgency: "THIS_WEEK",
+        preferredMode: "PHONE",
+        summary: data.text,
+        source: "WHATSAPP",
+      },
+      "WEBHOOK_RECEIVED",
+      {
+        platform: "WHATSAPP",
+        waId: data.waId,
+        messageId: data.messageId,
+      }
+    );
 
-  return NextResponse.json({ received: true, leadId: lead.id }, { status: 201 });
+    return NextResponse.json({ received: true, leadId: lead.id }, { status: 201 });
+  } catch (err) {
+    if (err instanceof LeadStoreConfigError) {
+      return NextResponse.json({ error: err.message }, { status: 503 });
+    }
+    throw err;
+  }
 }

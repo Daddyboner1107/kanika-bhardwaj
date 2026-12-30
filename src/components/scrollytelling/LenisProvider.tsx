@@ -15,14 +15,24 @@ export function LenisProvider({ children }: { children: React.ReactNode }) {
 
     if (prefersReducedMotion) {
       ScrollTrigger.refresh();
-      return;
+      const handleReducedScrollTo = (e: Event) => {
+        const custom = e as CustomEvent<{ target: string }>;
+        if (custom.detail?.target) {
+          const el = document.querySelector(custom.detail.target);
+          el?.scrollIntoView({ behavior: "auto" });
+        }
+      };
+      window.addEventListener("kb:scroll-to", handleReducedScrollTo);
+      return () => {
+        window.removeEventListener("kb:scroll-to", handleReducedScrollTo);
+      };
     }
 
     const lenis = new Lenis({
-      duration: 1.25,
+      duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      touchMultiplier: 1.5,
+      touchMultiplier: 1.4,
     });
 
     lenis.on("scroll", ScrollTrigger.update);
@@ -37,14 +47,25 @@ export function LenisProvider({ children }: { children: React.ReactNode }) {
     const handleScrollTo = (e: Event) => {
       const custom = e as CustomEvent<{ target: string }>;
       if (custom.detail?.target) {
-        lenis.scrollTo(custom.detail.target, { duration: 1.3 });
+        lenis.scrollTo(custom.detail.target, { duration: 1.25 });
+      }
+    };
+
+    const handleScrollLock = (e: Event) => {
+      const custom = e as CustomEvent<{ locked: boolean }>;
+      if (custom.detail?.locked) {
+        lenis.stop();
+      } else {
+        lenis.start();
       }
     };
 
     window.addEventListener("kb:scroll-to", handleScrollTo);
+    window.addEventListener("kb:scroll-lock", handleScrollLock);
 
     return () => {
       window.removeEventListener("kb:scroll-to", handleScrollTo);
+      window.removeEventListener("kb:scroll-lock", handleScrollLock);
       gsap.ticker.remove(tickerCallback);
       lenis.destroy();
     };

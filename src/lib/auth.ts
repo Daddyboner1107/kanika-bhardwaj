@@ -2,12 +2,27 @@ import { NextRequest } from "next/server";
 
 const DEFAULT_DEV_TOKEN = "kb-chamber-admin-dev-token-2026";
 
-export function getAdminToken(): string {
-  return process.env.ADMIN_API_TOKEN || DEFAULT_DEV_TOKEN;
+export function getAdminToken(): string | null {
+  const configured = process.env.ADMIN_API_TOKEN?.trim();
+  if (configured) {
+    return configured;
+  }
+  if (process.env.NODE_ENV === "production") {
+    return null;
+  }
+  return DEFAULT_DEV_TOKEN;
+}
+
+export function isAdminConfigured(): boolean {
+  return getAdminToken() !== null;
 }
 
 export function isAdminAuthorized(req: NextRequest): boolean {
   const expected = getAdminToken();
+  if (!expected) {
+    return false;
+  }
+
   const authHeader = req.headers.get("authorization");
   if (authHeader?.startsWith("Bearer ")) {
     const token = authHeader.slice(7).trim();

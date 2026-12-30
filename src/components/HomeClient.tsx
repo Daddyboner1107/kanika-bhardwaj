@@ -1,21 +1,24 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { BciDisclaimerModal } from "@/components/BciDisclaimerModal";
 import { LenisProvider } from "@/components/scrollytelling/LenisProvider";
 import { FilmGrainOverlay } from "@/components/scrollytelling/FilmGrainOverlay";
 import { AmbientOrbs } from "@/components/chamber/AmbientOrbs";
-import { TopProgressNav } from "@/components/chamber/TopProgressNav";
-import { ActRailNav } from "@/components/chamber/ActRailNav";
-import { ActOneTitleFolio } from "@/components/chamber/ActOneTitleFolio";
+import { EditorialNavigation } from "@/components/layout/EditorialNavigation";
+import { ChapterRail } from "@/components/layout/ChapterRail";
+import { OpeningStatement } from "@/components/chapters/OpeningStatement";
 import { VelocityMarquee } from "@/components/chamber/VelocityMarquee";
-import { ActTwoManifesto } from "@/components/chamber/ActTwoManifesto";
-import { ActThreePracticeDossiers } from "@/components/chamber/ActThreePracticeDossiers";
-import { ProcessRailSection } from "@/components/chamber/ProcessRailSection";
-import { ActFourFlowAndArchive } from "@/components/chamber/ActFourFlowAndArchive";
-import { ActFiveConsultationFooter } from "@/components/chamber/ActFiveConsultationFooter";
+import { TheAdvocate } from "@/components/chapters/TheAdvocate";
+import { Philosophy } from "@/components/chapters/Philosophy";
+import { PracticeDossiers } from "@/components/chapters/PracticeDossiers";
+import { LegalDocket } from "@/components/chapters/LegalDocket";
+import { CourtroomMedia } from "@/components/chapters/CourtroomMedia";
+import { LegalJournal } from "@/components/chapters/LegalJournal";
+import { TheChamber } from "@/components/chapters/TheChamber";
+import { ClosingStatement } from "@/components/chapters/ClosingStatement";
 import { ConsultationDrawer } from "@/components/chamber/ConsultationDrawer";
-import { FloatingTriageWidget } from "@/components/chamber/FloatingTriageWidget";
+import { CHAMBER_INFO } from "@/data/chamberInfo";
 
 export function HomeClient() {
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -28,18 +31,6 @@ export function HomeClient() {
   const [drawerSummary, setDrawerSummary] = useState<string | undefined>(
     undefined
   );
-
-  useEffect(() => {
-    const onSituation = (e: Event) => {
-      const custom = e as CustomEvent<{ matterTitle?: string }>;
-      if (custom.detail?.matterTitle) {
-        setSelectedMatter(custom.detail.matterTitle);
-        setSelectedSubTopic(undefined);
-      }
-    };
-    window.addEventListener("kb:select-situation", onSituation);
-    return () => window.removeEventListener("kb:select-situation", onSituation);
-  }, []);
 
   const handleOpenDrawer = (matterTitle?: string, summary?: string) => {
     if (matterTitle) setSelectedMatter(matterTitle);
@@ -59,21 +50,25 @@ export function HomeClient() {
       <AmbientOrbs />
       <FilmGrainOverlay />
       <BciDisclaimerModal />
-      <TopProgressNav />
-      <ActRailNav />
+      <EditorialNavigation onOpenBrief={() => handleOpenDrawer()} />
+      <ChapterRail />
 
-      <main className="relative z-10">
-        <ActOneTitleFolio onOpenDrawer={handleOpenDrawer} />
+      <main className="relative z-10 overflow-x-clip">
+        <OpeningStatement onOpenDrawer={handleOpenDrawer} />
         <VelocityMarquee />
-        <ActTwoManifesto onOpenDrawer={handleOpenDrawer} />
-        <ActThreePracticeDossiers onSelectMatter={handleSelectMatter} />
-        <ProcessRailSection />
-        <ActFourFlowAndArchive />
+        <TheAdvocate />
+        <Philosophy />
+        <PracticeDossiers onSelectMatter={handleSelectMatter} />
+        <LegalDocket onSelectStage={handleOpenDrawer} />
+        <CourtroomMedia />
+        <LegalJournal />
+        <TheChamber />
       </main>
 
-      <ActFiveConsultationFooter
+      <ClosingStatement
         preselectedMatter={selectedMatter}
         preselectedSubTopic={selectedSubTopic}
+        onOpenDrawer={() => handleOpenDrawer()}
       />
 
       <ConsultationDrawer
@@ -83,7 +78,16 @@ export function HomeClient() {
         prefilledSummary={drawerSummary}
       />
 
-      <FloatingTriageWidget />
+      {/* Discreet WhatsApp Chamber Link (Consolidated Intake) */}
+      <a
+        href={CHAMBER_INFO.whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="WhatsApp Chamber Desk"
+        className="docket-code fixed bottom-5 right-5 z-40 glass-dark border-brass/60 bg-obsidian/90 px-4 py-2.5 text-[10px] text-brass shadow-xl transition-colors hover:bg-brass hover:text-obsidian"
+      >
+        WhatsApp Chamber
+      </a>
     </LenisProvider>
   );
 }
