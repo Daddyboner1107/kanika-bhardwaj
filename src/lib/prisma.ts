@@ -6,10 +6,10 @@ const globalForPrisma = globalThis as unknown as {
 
 export function resolveDatabaseUrl(): string | undefined {
   const candidates = [
-    process.env.DATABASE_URL,
     process.env.KANIKA_BHARDWAJ_DB_POSTGRES_PRISMA_URL,
     process.env.KANIKA_BHARDWAJ_DB_DATABASE_URL,
     process.env.KANIKA_BHARDWAJ_DB_POSTGRES_URL,
+    process.env.DATABASE_URL,
   ];
   for (const candidate of candidates) {
     const trimmed = candidate?.trim();
