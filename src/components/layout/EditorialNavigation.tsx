@@ -180,10 +180,17 @@ export function EditorialNavigation({ onOpenBrief }: EditorialNavigationProps) {
               </div>
 
               <div className="mt-6 divide-y divide-hairline-dark">
-                {CHAMBER_CHAPTERS.map((ch) => (
-                  <button
+                {CHAMBER_CHAPTERS.map((ch, idx) => (
+                  <motion.button
                     key={ch.num}
                     type="button"
+                    initial={{ opacity: 0.85, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{
+                      duration: 0.35,
+                      delay: 0.04 + idx * 0.03,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
                     onClick={() => scrollToChapter(ch.id)}
                     className="flex w-full cursor-pointer items-baseline justify-between py-3.5 text-left transition-colors hover:text-brass"
                   >
@@ -193,7 +200,7 @@ export function EditorialNavigation({ onOpenBrief }: EditorialNavigationProps) {
                     <span className="docket-code text-[10px] text-brass">
                       {ch.num}
                     </span>
-                  </button>
+                  </motion.button>
                 ))}
               </div>
             </div>

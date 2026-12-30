@@ -7,6 +7,8 @@ import { EditorialImage } from "@/components/ui/EditorialImage";
 import { DocketLabel } from "@/components/ui/DocketLabel";
 import { JournalReader } from "@/components/interactions/JournalReader";
 import { EditorialReveal } from "@/components/motion/EditorialReveal";
+import { SplitTextReveal } from "@/components/motion/SplitTextReveal";
+import { ClipImageReveal } from "@/components/motion/ClipImageReveal";
 
 export function CourtroomMedia() {
   const [openItem, setOpenItem] = useState<AwarenessItem | null>(null);
@@ -23,9 +25,11 @@ export function CourtroomMedia() {
         <div className="mb-10 flex flex-col justify-between gap-4 border-b border-hairline-dark pb-6 md:flex-row md:items-end">
           <div>
             <DocketLabel>06 // COURTROOM &amp; MEDIA PRESENCE</DocketLabel>
-            <h2 className="mt-3 font-serif text-4xl font-normal tracking-[-0.03em] text-[#F5F2EB] sm:text-5xl">
-              Public Legal <span className="italic text-brass">Literacy</span>
-            </h2>
+            <SplitTextReveal
+              text="Public Legal Literacy"
+              italicWords={["Literacy"]}
+              className="mt-3 font-serif text-4xl font-normal tracking-[-0.03em] text-[#F5F2EB] sm:text-5xl"
+            />
           </div>
           <DocketLabel tone="light-muted" className="text-[10px]">
             DD NATIONAL · @ADVOCATE.KANIKA
@@ -38,13 +42,15 @@ export function CourtroomMedia() {
           className="group glass-dark grid cursor-pointer grid-cols-1 overflow-hidden transition-colors hover:border-brass lg:grid-cols-12"
         >
           <div className="relative aspect-[16/10] overflow-hidden bg-obsidian-soft lg:col-span-6 lg:aspect-auto lg:min-h-[360px]">
-            <EditorialImage
-              localSrc={broadcastItem.localImage}
-              fallbackSrc={broadcastItem.fallbackImage}
-              alt={broadcastItem.title}
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover opacity-90 transition-transform duration-500 group-hover:scale-105"
-            />
+            <ClipImageReveal className="h-full w-full">
+              <EditorialImage
+                localSrc={broadcastItem.localImage}
+                fallbackSrc={broadcastItem.fallbackImage}
+                alt={broadcastItem.title}
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover opacity-90 transition-transform duration-700 ease-out group-hover:scale-105"
+              />
+            </ClipImageReveal>
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian/85 via-obsidian/20 to-transparent" />
 
             <div className="glass-dark absolute left-4 top-4 inline-flex items-center gap-2 px-3 py-1.5">

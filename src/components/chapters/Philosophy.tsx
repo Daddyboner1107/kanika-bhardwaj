@@ -5,7 +5,9 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { EditorialImage } from "@/components/ui/EditorialImage";
 import { DocketLabel } from "@/components/ui/DocketLabel";
-import { EditorialReveal } from "@/components/motion/EditorialReveal";
+import { HairlineDivider } from "@/components/ui/HairlineDivider";
+import { StaggerGroup, StaggerItem } from "@/components/motion/EditorialReveal";
+import { SplitTextReveal } from "@/components/motion/SplitTextReveal";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -80,18 +82,21 @@ export function Philosophy() {
       </div>
 
       <div className="relative z-10 mx-auto max-w-[1440px]">
-        <div className="mb-10 flex flex-col justify-between gap-4 border-b border-hairline-dark pb-6 lg:flex-row lg:items-end">
+        <div className="mb-10 flex flex-col justify-between gap-4 pb-6 lg:flex-row lg:items-end">
           <div>
             <DocketLabel>03 // PHILOSOPHY &amp; PRINCIPLES</DocketLabel>
-            <h2 className="mt-3 font-serif text-4xl font-normal tracking-[-0.03em] text-[#F5F2EB] sm:text-5xl lg:text-6xl">
-              Law. <span className="italic text-brass">Clarity.</span> Timing.
-            </h2>
+            <SplitTextReveal
+              text="Law. Clarity. Timing."
+              italicWords={["Clarity"]}
+              className="mt-3 font-serif text-4xl font-normal tracking-[-0.03em] text-[#F5F2EB] sm:text-5xl lg:text-6xl"
+            />
           </div>
           <blockquote className="max-w-md border-l border-brass/60 pl-4 font-serif text-base italic text-[#F5F2EB]/75">
             &ldquo;Vigilantibus non dormientibus jura subveniunt&rdquo; — The
             law assists those who are vigilant over their rights.
           </blockquote>
         </div>
+        <HairlineDivider tone="brass" className="mb-10" />
 
         <p className="max-w-5xl font-serif text-3xl font-normal leading-[1.24] tracking-[-0.025em] text-[#F5F2EB] sm:text-5xl lg:text-[44px]">
           {words.map((word, idx) => (
@@ -107,19 +112,22 @@ export function Philosophy() {
           ))}
         </p>
 
-        <EditorialReveal tier="high" delay={0.05} className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-3">
+        <StaggerGroup className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-3" stagger={0.1}>
           {PRINCIPLES.map((item) => (
-            <article key={item.title} className="glass-dark p-7 transition-colors duration-300 hover:border-brass/45">
-              <DocketLabel className="text-[10px]">{item.roman}</DocketLabel>
-              <h3 className="mt-3 font-serif text-3xl font-normal text-[#F5F2EB]">
-                {item.title}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-[#F5F2EB]/75">
-                {item.desc}
-              </p>
-            </article>
+            <StaggerItem key={item.title}>
+              <article className="group glass-dark relative h-full p-7 transition-colors duration-300 hover:border-brass/55">
+                <div className="mb-4 h-px w-8 bg-brass/60 transition-all duration-300 group-hover:w-16 group-hover:bg-brass" />
+                <DocketLabel className="text-[10px]">{item.roman}</DocketLabel>
+                <h3 className="mt-3 font-serif text-3xl font-normal text-[#F5F2EB]">
+                  {item.title}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-[#F5F2EB]/75">
+                  {item.desc}
+                </p>
+              </article>
+            </StaggerItem>
           ))}
-        </EditorialReveal>
+        </StaggerGroup>
       </div>
     </section>
   );

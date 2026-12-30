@@ -257,7 +257,7 @@ export function OpeningStatement({ onOpenDrawer }: OpeningStatementProps) {
                   onClick={scrollToDossiers}
                 >
                   <span>Explore Dossiers</span>
-                  <ArrowRight className="h-3.5 w-3.5 text-brass" />
+                  <ArrowRight className="h-3.5 w-3.5 text-brass transition-transform duration-200 group-hover:translate-x-1" />
                 </EditorialButton>
               </div>
             </div>
@@ -306,6 +306,22 @@ export function OpeningStatement({ onOpenDrawer }: OpeningStatementProps) {
               </div>
             </div>
           </div>
+        </div>
+
+        {/* Subtle Bottom Scroll Cue */}
+        <div className="mt-8 hidden items-center gap-3 lg:flex">
+          <span className="h-px w-10 bg-brass/70" />
+          <button
+            type="button"
+            onClick={() =>
+              window.dispatchEvent(
+                new CustomEvent("kb:scroll-to", { detail: { target: "#advocate" } })
+              )
+            }
+            className="docket-code cursor-pointer text-[10px] text-[#F5F2EB]/60 transition-colors hover:text-brass"
+          >
+            SCROLL TO ENTER CHAMBER ↓
+          </button>
         </div>
       </div>
     </section>

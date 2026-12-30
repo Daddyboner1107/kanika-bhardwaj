@@ -48,7 +48,20 @@ export function EditorialFooter() {
           </div>
         </div>
 
-        <ChamberSeal tone="light" scrubRotate={false} />
+        <div className="flex items-center gap-4">
+          <button
+            type="button"
+            onClick={() =>
+              window.dispatchEvent(
+                new CustomEvent("kb:scroll-to", { detail: { target: "#opening" } })
+              )
+            }
+            className="docket-code cursor-pointer border border-hairline-dark px-3.5 py-2 text-[10px] text-[#F5F2EB]/75 transition-colors hover:border-brass hover:text-brass"
+          >
+            Back to Top ↑
+          </button>
+          <ChamberSeal tone="light" scrubRotate={false} />
+        </div>
       </div>
 
       <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-hairline-dark pt-6 text-[11px] text-[#F5F2EB]/55 sm:flex-row sm:items-center">

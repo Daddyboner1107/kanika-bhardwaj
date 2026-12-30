@@ -115,7 +115,17 @@ export function PracticeDossiers({ onSelectMatter }: PracticeDossiersProps) {
           return (
             <article
               key={area.id}
-              className="glass-dark relative flex w-full flex-col justify-between overflow-hidden p-6 md:h-[78vh] md:w-[74vw] md:shrink-0 md:p-10 lg:p-12"
+              onMouseMove={(e) => {
+                if (typeof window === "undefined" || !window.matchMedia("(pointer: fine)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+                const rect = e.currentTarget.getBoundingClientRect();
+                const rx = ((e.clientY - rect.top) / rect.height - 0.5) * -2.2;
+                const ry = ((e.clientX - rect.left) / rect.width - 0.5) * 2.2;
+                e.currentTarget.style.transform = `perspective(1200px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.transform = "";
+              }}
+              className="group glass-dark relative flex w-full flex-col justify-between overflow-hidden p-6 transition-[border-color,transform] duration-300 ease-out hover:border-brass/65 md:h-[78vh] md:w-[74vw] md:shrink-0 md:p-10 lg:p-12"
             >
               {/* Background Texture */}
               <div className="pointer-events-none absolute inset-0 -z-10">
@@ -124,7 +134,7 @@ export function PracticeDossiers({ onSelectMatter }: PracticeDossiersProps) {
                   fallbackSrc={area.fallbackImage}
                   alt={area.title}
                   sizes="(max-width: 768px) 100vw, 74vw"
-                  className="object-cover opacity-16 grayscale contrast-125"
+                  className="object-cover opacity-16 grayscale contrast-125 transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-r from-obsidian/95 via-obsidian/90 to-obsidian/72" />
               </div>
@@ -242,7 +252,7 @@ export function PracticeDossiers({ onSelectMatter }: PracticeDossiersProps) {
                   <span className="max-w-[240px] truncate">
                     {chosenSub ? `Request Brief: ${chosenSub}` : "Request Brief"}
                   </span>
-                  <ArrowRight className="h-3.5 w-3.5 shrink-0" />
+                  <ArrowRight className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
                 </EditorialButton>
 
                 <EditorialButton
@@ -250,7 +260,7 @@ export function PracticeDossiers({ onSelectMatter }: PracticeDossiersProps) {
                   onClick={() => setSelectedArea(area)}
                 >
                   <span>Open Case Brief</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                 </EditorialButton>
               </div>
             </article>

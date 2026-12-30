@@ -8,6 +8,8 @@ import { DocketLabel } from "@/components/ui/DocketLabel";
 import { EditorialButton } from "@/components/ui/EditorialButton";
 import { EditorialFooter } from "@/components/layout/EditorialFooter";
 import { EditorialReveal } from "@/components/motion/EditorialReveal";
+import { SplitTextReveal } from "@/components/motion/SplitTextReveal";
+import { HairlineDivider } from "@/components/ui/HairlineDivider";
 import type { ConsultationMode, UrgencyLevel } from "@/lib/validations";
 
 interface ClosingStatementProps {
@@ -324,10 +326,12 @@ export function ClosingStatement({
           <div className="flex flex-col justify-between lg:col-span-5">
             <div>
               <DocketLabel>A Matter Worth Handling Well</DocketLabel>
-              <h3 className="mt-4 font-serif text-4xl font-normal leading-[1.05] tracking-[-0.03em] text-[#F5F2EB] sm:text-5xl">
-                Disciplined Counsel,{" "}
-                <span className="italic text-brass">Every Stage.</span>
-              </h3>
+              <SplitTextReveal
+                text="Disciplined Counsel, Every Stage."
+                italicWords={["Every", "Stage"]}
+                className="mt-4 font-serif text-4xl font-normal leading-[1.05] tracking-[-0.03em] text-[#F5F2EB] sm:text-5xl"
+              />
+              <HairlineDivider tone="brass" className="mt-5 max-w-[140px]" />
               <p className="mt-5 text-sm leading-relaxed text-[#F5F2EB]/75 sm:text-base">
                 Whether responding to a statutory notice, preparing a bail
                 application, or seeking clarity on civil or matrimonial rights,
@@ -337,7 +341,7 @@ export function ClosingStatement({
               <div className="mt-7 flex flex-wrap gap-3">
                 <EditorialButton variant="secondary" onClick={onOpenDrawer}>
                   <span>Open Consultation Drawer</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
+                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </EditorialButton>
               </div>
             </div>

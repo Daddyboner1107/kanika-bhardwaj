@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { SITUATION_STAGES } from "@/data/stages";
 import { DocketLabel } from "@/components/ui/DocketLabel";
@@ -12,6 +13,7 @@ interface StageSelectorProps {
 
 export function StageSelector({ onSelectStage }: StageSelectorProps) {
   const [selectedIdx, setSelectedIdx] = useState(0);
+  const prefersReduced = useReducedMotion();
   const activeStage = SITUATION_STAGES[selectedIdx];
 
   return (
@@ -70,41 +72,50 @@ export function StageSelector({ onSelectStage }: StageSelectorProps) {
       </div>
 
       <div className="mt-5 border border-hairline bg-[#E8E3D6]/65 p-6 sm:p-8">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
-          <div className="flex-1">
-            <DocketLabel tone="brass-muted" className="text-[10px]">
-              General Procedural Notes · {activeStage.title}
-            </DocketLabel>
-            <ol className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
-              {activeStage.nextSteps.map((stepText, i) => (
-                <li
-                  key={i}
-                  className="border-l border-brass pl-3.5 text-xs leading-relaxed text-[#121316] sm:text-sm"
-                >
-                  <span className="docket-code mb-1 block text-[9px] text-brass-muted">
-                    Step 0{i + 1}
-                  </span>
-                  {stepText}
-                </li>
-              ))}
-            </ol>
-          </div>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeStage.step}
+            initial={prefersReduced ? false : { opacity: 0.85, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={prefersReduced ? undefined : { opacity: 0.85, y: -6 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center"
+          >
+            <div className="flex-1">
+              <DocketLabel tone="brass-muted" className="text-[10px]">
+                General Procedural Notes · {activeStage.title}
+              </DocketLabel>
+              <ol className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
+                {activeStage.nextSteps.map((stepText, i) => (
+                  <li
+                    key={i}
+                    className="border-l border-brass pl-3.5 text-xs leading-relaxed text-[#121316] sm:text-sm"
+                  >
+                    <span className="docket-code mb-1 block text-[9px] text-brass-muted">
+                      Step 0{i + 1}
+                    </span>
+                    {stepText}
+                  </li>
+                ))}
+              </ol>
+            </div>
 
-          <div className="shrink-0">
-            <EditorialButton
-              variant="primary-light"
-              onClick={() =>
-                onSelectStage(
-                  activeStage.matterTitle,
-                  `Stage: ${activeStage.title} (${activeStage.subtitle}). `
-                )
-              }
-            >
-              <span>Start a Brief on This Stage</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </EditorialButton>
-          </div>
-        </div>
+            <div className="shrink-0">
+              <EditorialButton
+                variant="primary-light"
+                onClick={() =>
+                  onSelectStage(
+                    activeStage.matterTitle,
+                    `Stage: ${activeStage.title} (${activeStage.subtitle}). `
+                  )
+                }
+              >
+                <span>Start a Brief on This Stage</span>
+                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+              </EditorialButton>
+            </div>
+          </motion.div>
+        </AnimatePresence>
       </div>
     </div>
   );

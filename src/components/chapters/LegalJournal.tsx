@@ -7,6 +7,7 @@ import { EditorialImage } from "@/components/ui/EditorialImage";
 import { DocketLabel } from "@/components/ui/DocketLabel";
 import { JournalReader } from "@/components/interactions/JournalReader";
 import { EditorialReveal } from "@/components/motion/EditorialReveal";
+import { SplitTextReveal } from "@/components/motion/SplitTextReveal";
 
 type FilterTab = "ALL" | AwarenessItem["format"];
 
@@ -47,10 +48,12 @@ export function LegalJournal() {
             <DocketLabel tone="brass-muted">
               07 // LEGAL JOURNAL &amp; EXPLAINERS
             </DocketLabel>
-            <h2 className="mt-3 font-serif text-4xl font-normal tracking-[-0.03em] text-[#121316] sm:text-5xl">
-              Statutory Briefings &amp;{" "}
-              <span className="italic text-brass-muted">Archive</span>
-            </h2>
+            <SplitTextReveal
+              text="Statutory Briefings & Archive"
+              italicWords={["Archive"]}
+              italicClassName="italic text-brass-muted"
+              className="mt-3 font-serif text-4xl font-normal tracking-[-0.03em] text-[#121316] sm:text-5xl"
+            />
           </div>
 
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -181,12 +184,12 @@ function JournalCard({
         <span className="docket-code inline-flex items-center gap-1.5 text-[10px] text-[#121316]">
           {item.format === "REEL" ? (
             <>
-              Open Summary <Play className="h-3 w-3 text-brass-muted" />
+              Open Summary <Play className="h-3 w-3 text-brass-muted transition-transform duration-200 group-hover:translate-x-0.5" />
             </>
           ) : (
             <>
               Read Briefing{" "}
-              <ArrowUpRight className="h-3.5 w-3.5 text-brass-muted" />
+              <ArrowUpRight className="h-3.5 w-3.5 text-brass-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </>
           )}
         </span>
