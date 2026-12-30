@@ -67,9 +67,19 @@ export function ActOneTitleFolio() {
     <section
       id="act-1"
       ref={sectionRef}
-      className="relative z-10 flex min-h-screen w-full items-center border-b border-hairline-dark bg-obsidian px-4 pb-12 pt-20 text-[#F5F2EB] sm:px-8 lg:px-12"
+      className="relative z-10 flex min-h-screen w-full items-center overflow-hidden border-b border-hairline-dark bg-obsidian px-4 pb-12 pt-20 text-[#F5F2EB] sm:px-8 lg:px-12"
     >
-      <div className="mx-auto w-full max-w-[1440px]">
+      {/* Subtle Architectural Court Backdrop (/assets/hero-court.webp) */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <img
+          src="/assets/hero-court.webp"
+          alt=""
+          className="h-full w-full object-cover opacity-20 brightness-75"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-obsidian/70 via-obsidian/55 to-obsidian" />
+      </div>
+
+      <div className="relative z-10 mx-auto w-full max-w-[1440px]">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Stacked Display Serif + 2-line Thesis + CTAs */}
           <div className="lg:col-span-7">

@@ -82,9 +82,19 @@ export function ActTwoManifesto() {
     <section
       id="act-2"
       ref={sectionRef}
-      className="relative z-10 border-b border-hairline-dark bg-obsidian px-4 py-20 text-[#F5F2EB] sm:px-8 lg:px-12 lg:py-28"
+      className="relative z-10 overflow-hidden border-b border-hairline-dark bg-obsidian px-4 py-20 text-[#F5F2EB] sm:px-8 lg:px-12 lg:py-28"
     >
-      <div className="mx-auto max-w-[1440px]">
+      {/* Subtle Gold Texture Veil (/assets/gold-texture.webp) */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <img
+          src="/assets/gold-texture.webp"
+          alt=""
+          className="h-full w-full object-cover opacity-[0.09]"
+        />
+        <div className="absolute inset-0 bg-obsidian/75" />
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-[1440px]">
         <p className="docket-code mb-6 text-brass">
           ACT II // Counsel&apos;s Manifesto
         </p>

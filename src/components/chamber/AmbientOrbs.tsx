@@ -9,9 +9,13 @@ gsap.registerPlugin(ScrollTrigger);
 export function AmbientOrbs() {
   const brassOrbRef = useRef<HTMLDivElement | null>(null);
   const indigoOrbRef = useRef<HTMLDivElement | null>(null);
+  const cursorGlowRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReduced) return;
 
     const ctx = gsap.context(() => {
       if (brassOrbRef.current) {
@@ -43,7 +47,39 @@ export function AmbientOrbs() {
       }
     });
 
-    return () => ctx.revert();
+    const isFinePointer = window.matchMedia("(pointer: fine)").matches;
+    let rafId = 0;
+    let targetX = -400;
+    let targetY = -400;
+    let currX = -400;
+    let currY = -400;
+
+    const onMouseMove = (e: MouseEvent) => {
+      targetX = e.clientX;
+      targetY = e.clientY;
+    };
+
+    const tick = () => {
+      currX += (targetX - currX) * 0.14;
+      currY += (targetY - currY) * 0.14;
+      if (cursorGlowRef.current) {
+        cursorGlowRef.current.style.transform = `translate3d(${currX - 170}px, ${currY - 170}px, 0)`;
+      }
+      rafId = requestAnimationFrame(tick);
+    };
+
+    if (isFinePointer) {
+      window.addEventListener("mousemove", onMouseMove, { passive: true });
+      rafId = requestAnimationFrame(tick);
+    }
+
+    return () => {
+      ctx.revert();
+      if (isFinePointer) {
+        window.removeEventListener("mousemove", onMouseMove);
+        cancelAnimationFrame(rafId);
+      }
+    };
   }, []);
 
   return (
@@ -51,13 +87,23 @@ export function AmbientOrbs() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
     >
+      {/* Liquid-Gold Ambient Cursor Glow (Desktop fine pointer, zero text overlay) */}
+      <div
+        ref={cursorGlowRef}
+        className="hidden h-[340px] w-[340px] rounded-full mix-blend-screen md:block"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(194,161,98,0.16), rgba(194,161,98,0.04) 45%, transparent 68%)",
+        }}
+      />
+
       {/* Brass Ambient Radial Orb */}
       <div
         ref={brassOrbRef}
         className="absolute -left-24 top-16 h-[460px] w-[460px] rounded-full opacity-20 blur-[130px]"
         style={{
           background:
-            "radial-gradient(circle, rgba(197,165,106,0.75) 0%, rgba(197,165,106,0) 70%)",
+            "radial-gradient(circle, rgba(194,161,98,0.75) 0%, rgba(194,161,98,0) 70%)",
         }}
       />
 

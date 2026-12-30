@@ -54,7 +54,7 @@ export const PRACTICE_AREAS: PracticeArea[] = [
     shortTitle: "Matrimonial & Family",
     tagline:
       "Dignified, strategic advocacy in sensitive domestic, custody, and matrimonial proceedings.",
-    localImage: "/assets/case_dossier.jpg",
+    localImage: "/assets/chamber.webp",
     fallbackImage:
       "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1000&q=80",
     forums: [
@@ -106,7 +106,7 @@ export const PRACTICE_AREAS: PracticeArea[] = [
     shortTitle: "Criminal Defence & Bail",
     tagline:
       "Urgent, rights-first representation from FIR scrutiny and bail to High Court quashing.",
-    localImage: "/assets/case_dossier.jpg",
+    localImage: "/assets/chamber.webp",
     fallbackImage:
       "https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&w=1000&q=80",
     forums: [
@@ -159,7 +159,7 @@ export const PRACTICE_AREAS: PracticeArea[] = [
     shortTitle: "Civil & Property",
     tagline:
       "Protecting title, possession, and commercial stakes across Delhi-NCR real estate and civil courts.",
-    localImage: "/assets/case_dossier.jpg",
+    localImage: "/assets/chamber.webp",
     fallbackImage:
       "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80",
     forums: [
@@ -212,7 +212,7 @@ export const PRACTICE_AREAS: PracticeArea[] = [
     shortTitle: "Advisory & Corporate",
     tagline:
       "Preventive counsel for founders, talent, and enterprises alongside public legal literacy.",
-    localImage: "/assets/case_dossier.jpg",
+    localImage: "/assets/chamber.webp",
     fallbackImage:
       "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1000&q=80",
     forums: [
@@ -284,7 +284,7 @@ export const AWARENESS_ITEMS: AwarenessItem[] = [
       "Appearing on DD National's public legal literacy broadcast, Advocate Kanika Bhardwaj answered citizen questions from across India on matrimonial rights, financial maintenance, and workplace safety.",
       "The discussion emphasized preventive documentation—preserving invoices, bank transfers, and written communications—so citizens can invoke statutory remedies swiftly and confidently.",
     ],
-    externalUrl: "https://www.youtube.com/",
+    externalUrl: "https://youtube.com/@kanikabhardwajlawfirm6230",
   },
   {
     id: "media-1",

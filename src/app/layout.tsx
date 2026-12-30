@@ -30,6 +30,10 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://advocatekanikabhardwaj.com"),
+  alternates: {
+    canonical: "/",
+  },
   title: {
     default: "Advocate Kanika Bhardwaj | Digital Chamber — New Delhi",
     template: "%s | Advocate Kanika Bhardwaj",
@@ -76,7 +80,8 @@ export default function RootLayout({
     "@graph": [
       {
         "@type": "Person",
-        "@id": "https://advocatekanika.in/#person",
+        "@id": "https://advocatekanikabhardwaj.com/#person",
+        url: "https://advocatekanikabhardwaj.com",
         name: "Advocate Kanika Bhardwaj",
         jobTitle: "Advocate",
         description:
@@ -89,14 +94,16 @@ export default function RootLayout({
         },
         sameAs: [
           "https://www.instagram.com/advocate.kanika/",
-          "https://www.youtube.com/@advocatekanika",
-          "https://www.linkedin.com/in/advocate-kanika-bhardwaj",
+          "https://youtube.com/@kanikabhardwajlawfirm6230",
+          "https://www.linkedin.com/in/kanika-bhardwaj-9582000415",
         ],
       },
       {
         "@type": "LegalService",
-        "@id": "https://advocatekanika.in/#chamber",
+        "@id": "https://advocatekanikabhardwaj.com/#chamber",
+        url: "https://advocatekanikabhardwaj.com",
         name: "Chambers of Advocate Kanika Bhardwaj",
+        telephone: "+91-98917-00072",
         description:
           "Litigation and legal advisory chamber in New Delhi covering Matrimonial & Family Law, Criminal Defence & Bail, Civil & Property Disputes, and Advisory & Creator Law.",
         areaServed: [
@@ -104,7 +111,7 @@ export default function RootLayout({
           { "@type": "AdministrativeArea", name: "Delhi NCR" },
         ],
         founder: {
-          "@id": "https://advocatekanika.in/#person",
+          "@id": "https://advocatekanikabhardwaj.com/#person",
         },
         serviceType: [
           "Matrimonial & Family Law",
@@ -115,7 +122,7 @@ export default function RootLayout({
       },
       {
         "@type": "FAQPage",
-        "@id": "https://advocatekanika.in/#faq",
+        "@id": "https://advocatekanikabhardwaj.com/#faq",
         mainEntity: CHAMBER_FAQS.map((item) => ({
           "@type": "Question",
           name: item.question,

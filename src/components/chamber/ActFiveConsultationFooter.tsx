@@ -5,6 +5,7 @@ import Link from "next/link";
 import {
   CheckCircle2,
   Instagram,
+  Linkedin,
   Loader2,
   Mail,
   MapPin,
@@ -414,13 +415,12 @@ export function ActFiveConsultationFooter({
               <div className="border-t border-hairline-dark pt-6">
                 <p className="docket-code text-brass">Chamber Desk</p>
                 <div className="mt-3 space-y-2.5 text-sm text-[#F5F2EB]/85">
-                  {/* Sample placeholders — swap with live chamber phone & email */}
                   <a
-                    href="tel:+919810000000"
+                    href="tel:+919891700072"
                     className="flex items-center gap-2.5 hover:text-brass"
                   >
                     <Phone className="h-4 w-4 text-brass" />
-                    <span>+91-98100-00000</span>
+                    <span>+91 98917 00072</span>
                   </a>
                   <a
                     href="mailto:office@advocatekanika.com"
@@ -433,7 +433,7 @@ export function ActFiveConsultationFooter({
               </div>
 
               <div className="border-t border-hairline-dark pt-6">
-                <p className="docket-code text-brass">Public Legal Literacy</p>
+                <p className="docket-code text-brass">Official Channels</p>
                 <div className="mt-3 flex flex-col gap-2.5 text-sm text-[#F5F2EB]/85">
                   <a
                     href="https://www.instagram.com/advocate.kanika/"
@@ -442,16 +442,25 @@ export function ActFiveConsultationFooter({
                     className="inline-flex items-center gap-2.5 hover:text-brass"
                   >
                     <Instagram className="h-4 w-4 text-brass" />
-                    <span>@advocate.kanika (Instagram Reels)</span>
+                    <span>@advocate.kanika (Instagram)</span>
                   </a>
                   <a
-                    href="https://www.youtube.com/"
+                    href="https://youtube.com/@kanikabhardwajlawfirm6230"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2.5 hover:text-brass"
                   >
                     <Youtube className="h-4 w-4 text-brass" />
-                    <span>DD National &amp; YouTube Explainers</span>
+                    <span>@kanikabhardwajlawfirm6230 (YouTube)</span>
+                  </a>
+                  <a
+                    href="https://www.linkedin.com/in/kanika-bhardwaj-9582000415"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2.5 hover:text-brass"
+                  >
+                    <Linkedin className="h-4 w-4 text-brass" />
+                    <span>Kanika Bhardwaj (LinkedIn)</span>
                   </a>
                 </div>
               </div>

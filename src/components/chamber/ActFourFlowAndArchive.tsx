@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Play, Search, Tv, X } from "lucide-react";
 import {
   AWARENESS_ITEMS,
+  CHAMBER_FAQS,
   MATTER_DISTRIBUTION,
   WORKFLOW_STAGES,
   type AwarenessItem,
@@ -373,6 +374,28 @@ export function ActFourFlowAndArchive() {
               </div>
             </div>
           )}
+        </div>
+
+        {/* Part D: Chamber FAQ Accordion (Matches FAQPage JSON-LD) */}
+        <div className="mt-16 border-t border-hairline pt-12">
+          <p className="docket-code text-brass-muted">
+            Chamber Protocol · Frequently Asked Questions
+          </p>
+          <div className="mt-6 divide-y divide-hairline border-y border-hairline">
+            {CHAMBER_FAQS.map((faq) => (
+              <details key={faq.question} className="group py-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-2xl font-normal text-[#121316]">
+                  <span>{faq.question}</span>
+                  <span className="font-mono text-lg text-brass-muted transition-transform group-open:rotate-45">
+                    +
+                  </span>
+                </summary>
+                <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#52545C]">
+                  {faq.answer}
+                </p>
+              </details>
+            ))}
+          </div>
         </div>
       </div>
 
